@@ -1,7 +1,8 @@
-import 'dotenv/config';
+import dotenv from "dotenv";
 import express from "express";
 import poRoutes from "./routes/poRoutes.js";
 import {connectDB} from "./config/database.js";
+dotenv.config();
 
 connectDB();
 
