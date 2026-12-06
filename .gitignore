@@ -24,7 +24,6 @@ yarn-error.log*
 #Ignore all the keys
 
 server\.env
-C:\Users\rithe\PROJECTS\WMS\server\.env
 
 #ignore node_modules
 server/node_modules
