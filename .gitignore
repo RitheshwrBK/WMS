@@ -12,6 +12,7 @@
 /build
 
 # misc
+.env.*
 .DS_Store
 .env.local
 .env.development.local
@@ -23,9 +24,10 @@ yarn-debug.log*
 yarn-error.log*
 #Ignore all the keys
 
-server\.env
+server/.env
 
 #ignore node_modules
+
 server/node_modules
 frontend/node_modules
 
