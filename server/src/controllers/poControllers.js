@@ -31,8 +31,8 @@ export const createPurchaseOrder = async (req, res) => {
     status,
     deliveryDate
   });
-  await newPO.save();
-  res.status(201).json(newPO);
+  const savedPO = await newPO.save();
+  res.status(201).json(savedPO);
 
 } catch (error) {
   res.status(400).json({ message: error.message });

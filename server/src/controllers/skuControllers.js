@@ -19,3 +19,27 @@ export const createSKU = async (req, res) => {
     res.status(400).json({ message: error.message });
   }
 };
+
+export async function getSKUById(req, res) {
+    try{
+        const sku = await SKU.findOne({skuCode: req.params.id});
+        res.status(200).json(sku);
+    } catch (error) {
+        res.status(404).json({ message: error.message });
+    }
+}
+
+export async function updateSKU(req, res) {
+    try{
+        const { skuCode, skuName, description, price } = req.body;
+        const sku = await SKU.findOneAndUpdate({skuCode: req.params.id}, {
+            skuCode,
+            skuName,
+            description,
+            price
+        }, { new: true });
+        res.status(200).json(sku);
+    } catch (error) {
+        res.status(404).json({ message: error.message });
+    }
+}
